@@ -13,6 +13,7 @@
 mod conversion;
 mod djvu;
 mod error;
+mod table;
 mod txt;
 
 use std::borrow::Cow;
@@ -33,6 +34,8 @@ pub enum FileFormat {
     Epub,
     Pdf,
     Djvu,
+    Csv,
+    Tsv,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -48,6 +51,15 @@ pub enum OcrMode {
     #[default]
     Auto,
     Force,
+}
+
+impl OcrMode {
+    fn reject_forced(self, format: FileFormat) -> Result<(), ConversionError> {
+        match self {
+            Self::Auto | Self::Off => Ok(()),
+            Self::Force => Err(ConversionError::UnsupportedOcrMode { format, mode: self }),
+        }
+    }
 }
 
 /// An empty language list selects the handler's default OCR language.
