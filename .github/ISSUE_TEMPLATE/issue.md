@@ -6,8 +6,9 @@ about: A bug, a feature, maintenance, documentation or a question
 ## Problem
 
 <!-- What happens today, and what is missing or wrong?
-     For a bug, give steps to reproduce it, the expected and actual results, your Python
-     and x2md versions, the input format and a small shareable sample. -->
+     For a bug, give steps to reproduce it, the expected and actual results, the x2md version
+     and the toolchain version (for example, rustc -V). For conversion bugs, include the
+     input format and a small shareable sample. -->
 
 ## Why it matters
 

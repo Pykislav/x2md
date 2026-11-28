@@ -1,21 +1,20 @@
 default:
     @just --list
 
-lint:
-    uv run --locked ruff format --check .
-    uv run --locked ruff check .
-
 format:
-    uv run --locked ruff check --fix .
-    uv run --locked ruff format .
+    cargo fmt
+
+lint:
+    cargo fmt --check
+    cargo clippy --locked --all-targets -- -D warnings
 
 type:
-    uv run --locked ty check
+    cargo check --locked --all-targets
 
 test:
-    uv run --locked pytest
+    cargo test --locked
 
 build:
-    uv build
+    cargo build --release --locked
 
-ci: lint type test build
+ci: lint test build

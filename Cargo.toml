@@ -1,0 +1,8 @@
+[package]
+name = "x2md"
+version = "0.1.0-dev.0"
+edition = "2024"
+license = "MIT"
+description = "Convert documents and ebooks to Markdown"
+repository = "https://github.com/deyna256/x2md"
+include = ["/src/*.rs", "/tests/*.rs", "/README.md", "/LICENSE"]

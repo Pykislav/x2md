@@ -46,29 +46,25 @@ Keep each commit focused. Inspect the staged diff. Omit the commit body and [sig
 
 ## Checks
 
-Install the development dependencies with `uv sync --locked`. Use the commands in the [Justfile](Justfile):
+Use stable Rust with rustfmt and Clippy, and install `just`.
+Run `just ci` before submitting code changes. The [CI workflow](.github/workflows/ci.yml)
+runs the same [recipes](Justfile).
 
-| command | what it does |
+| Command | Purpose |
 |---|---|
-| `just test` | runs the test suite |
-| `just lint` | checks formatting, style and import order, changing nothing |
-| `just format` | formats the code and applies the fixes ruff can make on its own |
-| `just type` | checks types |
-| `just build` | builds the wheel and source distribution |
-| `just ci` | runs lint, type checks, tests and the build |
+| `just format` | Format the source with rustfmt |
+| `just lint` | Check formatting and run Clippy on all targets |
+| `just type` | Check all targets with Cargo during development |
+| `just test` | Run unit tests, integration tests and doctests |
+| `just build` | Build the release crate |
 
-Run `just format`, then `just lint`. Fix any remaining issues.
-
-Run the relevant checks before submitting changes. Documentation-only changes need link and formatting
-checks, not tests.
-
-The [CI workflow](.github/workflows/ci.yml) runs the tests on Ubuntu with Python 3.12, 3.13 and
-3.14. On Python 3.12 it also checks formatting, lint and types, builds the distributions and
-checks that the installed wheel includes `py.typed`.
+For documentation changes, check affected links and formatting. Run `cargo test --doc --locked`
+when a Rust documentation example changes.
 
 ## Tests
 
-Tests live in [tests/](tests/). Test through the public interface. For a conversion regression,
+Put Rust integration tests in [tests/](tests/) and unit tests alongside the code they exercise.
+Test through the public interface where possible. For a conversion regression,
 use the smallest shareable input that reproduces it and check the affected Markdown content
 or structure.
 
@@ -113,7 +109,7 @@ instead of growing the review. Do not [sign](#no-signatures) the review or its c
 - Explain changes to the public API or the handler contract in the pull request.
 - Errors say what failed and where. Keep private document content out of diagnostics.
 - New behaviour has a test.
-- `just lint`, `just type` and `just test` pass.
+- The [checks for the affected code](#checks) pass.
 
 ## Documentation
 
