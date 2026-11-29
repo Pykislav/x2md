@@ -1323,6 +1323,7 @@ dependencies = [
  "mt-mathml",
  "mt-omml",
  "mt-tex",
+ "percent-encoding",
  "pulldown-cmark",
  "quick-xml",
  "roxmltree",

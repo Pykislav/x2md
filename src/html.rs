@@ -16,8 +16,8 @@ use std::{
 };
 use url::Url;
 
-const MAX_BYTES: usize = 8 << 20;
-const MAX_DEPTH: usize = 128;
+pub(crate) const MAX_BYTES: usize = 8 << 20;
+pub(crate) const MAX_DEPTH: usize = 128;
 const MAX_LINK_GROWTH: usize = 32 << 20;
 const LINK_BOUNDARY: char = '\0';
 
@@ -57,6 +57,10 @@ pub(crate) fn render(bytes: &[u8]) -> Result<MarkdownChunk, ConversionError> {
             err.valid_up_to()
         ))
     })?;
+    render_markup(text)
+}
+
+pub(crate) fn render_markup(text: &str) -> Result<MarkdownChunk, ConversionError> {
     if text.contains(LINK_BOUNDARY) {
         return Err(invalid("HTML contains a null character."));
     }
@@ -113,6 +117,16 @@ fn converter(base: Option<Arc<Base>>) -> HtmlToMarkdown {
         .skip_tags(vec![
             "head", "script", "style", "template", "iframe", "object", "embed",
         ])
+        .add_handler(
+            vec!["em", "i", "strong", "b"],
+            |handlers: &dyn Handlers, element: &Element| {
+                if element.context.literal {
+                    Some(handlers.walk_children(element.node, element.context))
+                } else {
+                    handlers.fallback(element)
+                }
+            },
+        )
         .add_handler(
             vec!["a", "img"],
             move |handlers: &dyn Handlers, element: &Element| {
